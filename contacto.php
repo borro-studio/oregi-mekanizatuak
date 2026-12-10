@@ -31,7 +31,7 @@ $nombre  = preg_replace('/[\r\n]+/', ' ', campo('nombre'));
 $correo  = campo('email');
 $mensaje = campo('mensaje');
 
-if ($nombre === '' || $mensaje === '' || strlen($nombre) > 200 || strlen($mensaje) > 10000
+if (campo('privacidad') !== '1' || $nombre === '' || $mensaje === '' || strlen($nombre) > 200 || strlen($mensaje) > 10000
     || strlen($correo) > 200 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
     responder(false, 422);
 }
