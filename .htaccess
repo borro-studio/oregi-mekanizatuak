@@ -1,5 +1,11 @@
 RewriteEngine On
 
+# One single address: https://oregisl.com (certificate validation paths excluded)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://oregisl.com/$1 [R=301,L]
+
 # Old WordPress pages -> matching sections of the new site
 RewriteRule ^empresa/?$ /index.html#empresa [R=301,L,NE]
 RewriteRule ^servicios/?$ /index.html#servicios [R=301,L,NE]
