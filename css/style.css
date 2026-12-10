@@ -796,6 +796,11 @@ h2.contact-title {
   transition: background 0.2s ease;
 }
 .btn-submit:hover { background: var(--dark); }
+.btn-submit:disabled { opacity: 0.55; cursor: default; }
+.form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { margin-top: 14px; text-align: right; font-size: 14px; font-weight: 600; color: var(--dark); }
+.form-status:empty { display: none; }
+.form-status.is-error { color: #b3261e; }
 
 /* Footer */
 .site-footer {

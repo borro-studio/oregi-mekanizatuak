@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192x192.png" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-<link rel="stylesheet" href="css/style.css?v=104" />
+<link rel="stylesheet" href="css/style.css?v=105" />
 <link rel="canonical" href="https://oregisl.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Oregi Mekanizatuak" />
@@ -215,13 +215,15 @@
       <span class="contact-phone">943 76 16 08</span>
     </div>
     <div class="contact-form-wrap reveal">
-      <form>
+      <form id="contactForm" action="contacto.php" method="post">
+        <input class="form-trap" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-row">
-          <div class="form-field"><input type="text" placeholder="Nombre" data-i18n-attr="placeholder:contacto.formName" /></div>
-          <div class="form-field"><input type="email" placeholder="Dirección de correo electrónico" data-i18n-attr="placeholder:contacto.formEmail" /></div>
+          <div class="form-field"><input type="text" name="nombre" required maxlength="100" autocomplete="name" aria-label="Nombre" placeholder="Nombre" data-i18n-attr="placeholder:contacto.formName;aria-label:contacto.formName" /></div>
+          <div class="form-field"><input type="email" name="email" required maxlength="150" autocomplete="email" aria-label="Dirección de correo electrónico" placeholder="Dirección de correo electrónico" data-i18n-attr="placeholder:contacto.formEmail;aria-label:contacto.formEmail" /></div>
         </div>
-        <div class="form-field"><textarea placeholder="Mensaje" data-i18n-attr="placeholder:contacto.formMessage"></textarea></div>
+        <div class="form-field"><textarea name="mensaje" required maxlength="5000" aria-label="Mensaje" placeholder="Mensaje" data-i18n-attr="placeholder:contacto.formMessage;aria-label:contacto.formMessage"></textarea></div>
         <button type="submit" class="btn-submit" data-i18n="contacto.formSubmit">ENVIAR</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -238,6 +240,6 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=10"></script>
+<script src="js/script.js?v=11"></script>
 </body>
 </html>

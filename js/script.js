@@ -42,6 +42,9 @@ const translations = {
     "contacto.formEmail": "Dirección de correo electrónico",
     "contacto.formMessage": "Mensaje",
     "contacto.formSubmit": "ENVIAR",
+    "contacto.sending": "Enviando…",
+    "contacto.sent": "Mensaje enviado. Te responderemos lo antes posible.",
+    "contacto.error": "No se ha podido enviar. Escríbenos a oregi@oregisl.com.",
     "clients.title": "Ellos confían en nosotros",
     "index.pageTitle": "Mecanizados en Bergara (Gipuzkoa) — Oregi Mekanizatuak",
     "mecanizado.pageTitle": "Mecanizado bajo plano en Gipuzkoa — Oregi Mekanizatuak",
@@ -137,6 +140,9 @@ const translations = {
     "contacto.formEmail": "Helbide elektronikoa",
     "contacto.formMessage": "Mezua",
     "contacto.formSubmit": "BIDALI",
+    "contacto.sending": "Bidaltzen…",
+    "contacto.sent": "Mezua bidali da. Ahalik eta lasterren erantzungo dizugu.",
+    "contacto.error": "Ezin izan da bidali. Idatzi oregi@oregisl.com helbidera.",
     "clients.title": "Guregan konfiantza dute",
     "index.pageTitle": "Oregi Mekanizatuak — Doitasunezko mekanizazioa plano bidez",
     "mecanizado.pageTitle": "Planoen araberako mekanizazioa — Oregi Mekanizatuak",
@@ -232,6 +238,9 @@ const translations = {
     "contacto.formEmail": "Email address",
     "contacto.formMessage": "Message",
     "contacto.formSubmit": "SEND",
+    "contacto.sending": "Sending…",
+    "contacto.sent": "Message sent. We will reply as soon as possible.",
+    "contacto.error": "The message could not be sent. Please email oregi@oregisl.com.",
     "clients.title": "They trust us",
     "index.pageTitle": "Oregi Mekanizatuak — Precision blueprint machining",
     "mecanizado.pageTitle": "Machining to blueprint — Oregi Mekanizatuak",
@@ -394,6 +403,34 @@ document.addEventListener('DOMContentLoaded', () => {
     span.addEventListener('click', () => applyLanguage(span.getAttribute('data-lang')));
   });
   applyLanguage(localStorage.getItem('oregiLang') || 'es');
+
+  // Contact form: send without leaving the page and report the result
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const status = document.getElementById('formStatus');
+    const button = form.querySelector('.btn-submit');
+    const show = (key, isError) => {
+      status.setAttribute('data-i18n', key); // keeps the text translated if the language changes
+      status.textContent = translations[document.documentElement.lang][key];
+      status.classList.toggle('is-error', !!isError);
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      show('contacto.sending');
+      try {
+        const response = await fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form) });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error('send failed');
+        form.reset();
+        show('contacto.sent');
+      } catch (error) {
+        show('contacto.error', true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal, .reveal-group');
